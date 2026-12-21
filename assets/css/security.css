@@ -171,6 +171,7 @@ section[tabindex="-1"]:focus-visible h2::before {
 .masthead { position: relative; justify-content: space-between; }
 .brand { color: var(--ink); gap: 8px; font: 735 1.875rem/1 var(--display); letter-spacing: -.055em; }
 .brand img { width: 1.4em; height: auto; }
+.site-header .brand img { width: auto; height: 72px; }
 .navigation {
   gap: clamp(24px, 4vw, 88px);
   color: var(--charcoal);
@@ -955,6 +956,7 @@ form button:disabled::after { animation: spin .8s linear infinite; }
   .announcement .arrow { margin-left: 0; }
   .signal { width: 6px; height: 6px; }
   .brand { font-size: 1.5rem; gap: 6px; }
+  .site-header .brand img { height: 60px; }
   .site-header { margin-top: 6px; }
   .contact-link, .menu-button { padding: 12px 15px; font-size: var(--text-small); gap: 6px; }
   .navigation { gap: 6px; }
