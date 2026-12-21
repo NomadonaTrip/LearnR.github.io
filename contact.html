@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Security Health Check | LearnR Security Canada</title>
+  <meta name="description" content="Book a free 20-minute security health check with LearnR Security. Identify priority concerns and get clear next steps. Serving businesses across Canada.">
+  <meta name="theme-color" content="#C45122">
+  <link rel="icon" href="assets/img/logo/eagle.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/security.css">
+  <script defer src="assets/js/security.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="announcement" href="#request">
+      <span class="signal"></span>
+      <span>Free 20-minute consultation.<span class="optional"> No obligation.</span></span>
+      <strong class="arrow">Book now</strong>
+    </a>
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="LearnR Security home">
+        <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
+      </a>
+      <nav class="navigation" aria-label="Main">
+        <button class="menu-button" type="button" aria-controls="nav-links" aria-expanded="false">
+          <span>Menu</span><i aria-hidden="true"></i>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <details class="dropdown">
+            <summary>Solutions</summary>
+            <div class="dropdown-links">
+              <a href="index.html#solutions">Security solutions</a>
+              <a href="index.html#risk">Risk management</a>
+              <a href="index.html#problems">Problems we solve</a>
+            </div>
+          </details>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#industries">Industries</a>
+          <a href="about.html">About us</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+        <a class="button dark down contact-link" href="#request">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="consultation">
+      <div class="section-copy">
+        <p class="eyebrow">Free security health check</p>
+        <h1>How secure is <span class="secondary">your business?</span></h1>
+        <p>Tell us what concerns you. In 20 minutes, we’ll help you identify your risks and decide what to tackle first.</p>
+        <div class="direct">
+          <h2>Prefer to get in touch directly?</h2>
+          <p><a class="arrow diagonal" href="mailto:hello@learnr.ca">hello@learnr.ca</a></p>
+          <p>For a callback, include your phone number.</p>
+          <p>Calgary, Alberta · Serving Canada</p>
+        </div>
+      </div>
+
+      <div class="form-area" id="request">
+        <form id="health-check" action="https://formspree.io/f/xpwdgokl" method="post">
+          <input type="hidden" name="subject" value="LearnR Security health check request">
+          <label>Your name
+            <input name="name" placeholder="Jane Smith" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+          </label>
+          <label>Company
+            <input name="company" placeholder="Company name" autocomplete="organization" required maxlength="150" pattern=".*\S.*">
+          </label>
+          <label>Work email
+            <input name="email" type="email" placeholder="jane@company.ca" autocomplete="email" required maxlength="254">
+          </label>
+          <label>Phone <span>(optional)</span>
+            <input name="phone" type="tel" placeholder="Your preferred number" autocomplete="tel" maxlength="40">
+          </label>
+          <label class="wide">What can we help with?
+            <select name="topic" required>
+              <option value="">Select an option</option>
+              <option data-topic="firewall">Firewall replacement</option>
+              <option data-topic="remote">Secure remote access</option>
+              <option data-topic="ransomware">Ransomware and email protection</option>
+              <option data-topic="compliance">Compliance and insurance reporting</option>
+              <option data-topic="managed">Managed security</option>
+              <option data-topic="other">Not sure yet</option>
+            </select>
+          </label>
+          <label class="wide">Anything else? <span>(optional)</span>
+            <textarea name="message" rows="3" placeholder="Tell us about your setup, concerns or deadlines." maxlength="3000"></textarea>
+          </label>
+          <label class="consent wide">
+            <input type="checkbox" name="marketing" value="yes">
+            Send me occasional security insights and offers from LearnR Security. I can unsubscribe anytime.
+          </label>
+          <div class="wide">
+            <p class="error" role="alert" hidden>We couldn't confirm delivery. Please try again or email <a href="mailto:hello@learnr.ca">hello@learnr.ca</a>.</p>
+            <button class="button arrow" type="submit">Request my free health check</button>
+            <p class="note">We'll respond within one business day. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+          </div>
+        </form>
+        <div class="confirmation" tabindex="-1" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>
+          <h2>You're all set, <bdi></bdi>.</h2>
+          <p>We've received your request and will be in touch within one business day.</p>
+          <p>In the meantime, is your firewall still receiving security updates?</p>
+          <a href="https://www.sonicwall.com/support/product-lifecycle-tables" class="arrow diagonal">Check my SonicWall firewall's support status</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps panel">
+      <h2>What happens next</h2>
+      <ol>
+        <li>
+          <h3>We get in touch.</h3>
+          <p>Within one business day, we'll arrange a convenient time.</p>
+        </li>
+        <li>
+          <h3>We talk for 20 minutes.</h3>
+          <p>We’ll discuss your setup, concerns and business priorities.</p>
+        </li>
+        <li>
+          <h3>You get written next steps.</h3>
+          <p>We’ll summarize your main risks and what to address first.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-links">
+      <a class="brand" href="index.html" aria-label="LearnR Security home">
+        <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
+      </a>
+      <nav aria-label="Footer">
+        <a href="index.html#solutions">Solutions</a>
+        <a href="index.html#risk">Risk management</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="about.html">About us</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+      <a href="#top" class="arrow up">Back to top</a>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 LearnR Inc.</span>
+      <span>Calgary, Alberta · Serving Canada <a href="mailto:hello@learnr.ca">hello@learnr.ca</a></span>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

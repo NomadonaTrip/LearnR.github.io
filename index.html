@@ -1,897 +1,357 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LearnR - Stop Wasting Time Studying Wrong</title>
-  <meta name="description" content="LearnR uses 4 proven algorithms to find your knowledge gaps, personalize your study path, and make learning stick. Study less. Learn more.">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnR Security | Cybersecurity &amp; Risk Management for Canadian Businesses</title>
+  <meta name="description" content="Keep your business running. LearnR Security helps Canadian businesses close security gaps and document their controls. Book a free 20-minute health check.">
+  <meta name="theme-color" content="#C45122">
+  <link rel="icon" href="assets/img/logo/eagle.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/security.css">
+  <script defer src="assets/js/security.js"></script>
 </head>
-<body>
-  <!-- Skip Link for Accessibility -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="navbar-inner">
-      <a href="#top" class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
-            <path d="M10 22V10h4v12h-4zm8-6v6h4v-6h-4zm0-6v4h4v-4h-4z" fill="white"/>
-            <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
-                <stop stop-color="#0D7377"/>
-                <stop offset="1" stop-color="#074547"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="logo-text">LearnR</span>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="announcement" href="contact.html">
+      <span class="signal"></span>
+      <span>Free 20-minute consultation.<span class="optional"> No obligation.</span></span>
+      <strong class="arrow">Book now</strong>
+    </a>
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="LearnR Security home">
+        <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
       </a>
-
-      <nav class="nav-links">
-        <a href="#problem" class="nav-link"><span>Problem</span></a>
-        <a href="#solution" class="nav-link"><span>Solution</span></a>
-        <a href="#how-it-works" class="nav-link"><span>How It Works</span></a>
-        <a href="#proof" class="nav-link"><span>Proof</span></a>
-        <a href="#faq" class="nav-link"><span>FAQ</span></a>
+      <nav class="navigation" aria-label="Main">
+        <button class="menu-button" type="button" aria-controls="nav-links" aria-expanded="false">
+          <span>Menu</span><i aria-hidden="true"></i>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <details class="dropdown">
+            <summary>Solutions</summary>
+            <div class="dropdown-links">
+              <a href="#solutions">Security solutions</a>
+              <a href="#risk">Risk management</a>
+              <a href="#problems">Problems we solve</a>
+            </div>
+          </details>
+          <a href="#how-it-works">How it works</a>
+          <a href="#industries">Industries</a>
+          <a href="about.html">About us</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="button dark diagonal contact-link" href="contact.html">Contact us</a>
       </nav>
-
-      <div class="nav-actions">
-        <a href="#final-cta" class="btn btn-primary btn-nav">
-          <span class="btn-text">Get Early Access</span>
-          <span class="btn-text-hover">Join Free →</span>
-        </a>
-      </div>
-
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </header>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <nav class="mobile-nav">
-      <a href="#problem" class="mobile-link">Problem</a>
-      <a href="#solution" class="mobile-link">Solution</a>
-      <a href="#how-it-works" class="mobile-link">How It Works</a>
-      <a href="#proof" class="mobile-link">Proof</a>
-      <a href="#faq" class="mobile-link">FAQ</a>
-      <a href="#final-cta" class="btn btn-primary btn-mobile">Get Early Access</a>
-    </nav>
-  </div>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" id="top">
-      <div class="hero-bg">
-        <div class="hero-gradient"></div>
-        <div class="hero-orb hero-orb-1" data-parallax="0.15"></div>
-        <div class="hero-orb hero-orb-2" data-parallax="0.1"></div>
-        <div class="hero-orb hero-orb-3" data-parallax="0.08"></div>
-      </div>
-
-      <div class="container hero-content">
-        <h1 class="hero-headline" data-animate>
-          <span class="headline-line">Your Study App Is</span>
-          <span class="headline-line headline-accent"><em>Wasting</em> Your Time</span>
-        </h1>
-
-        <p class="hero-subheadline" data-animate data-word-reveal>
-          You're answering questions you don't need. Missing gaps you can't see.
-          Forgetting what you learned last week. <em>LearnR</em> fixes all of it.
+  <main class="wrap" id="main">
+    <section class="intro" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow canadian">
+          <svg aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="m32 1 6 12 6-3-3 19 8-9 2 5 11-2-4 11 5 2-17 14 2 6-15-3 1 11h-4l1-11-15 3 2-6L1 36l5-2-4-11 11 2 2-5 8 9-3-19 6 3Z"/></svg>
+          Cybersecurity for Canadian businesses
         </p>
-
-        <div class="hero-cta" data-animate>
-          <a href="#final-cta" class="btn btn-primary btn-lg">
-            <span class="btn-text">Get Early Access</span>
-            <span class="btn-text-hover">Join Free →</span>
-          </a>
-          <a href="#how-it-works" class="btn btn-secondary btn-lg">
-            <span>See How It Works</span>
-          </a>
-        </div>
-
-        <div class="hero-trust" data-animate>
-          <div class="trust-item">
-            <span class="trust-highlight">5 min</span>
-            <span class="trust-text">bite-sized daily sessions</span>
-          </div>
-          <div class="trust-divider"></div>
-          <div class="trust-item">
-            <span class="trust-highlight">100%</span>
-            <span class="trust-text">exam concept coverage</span>
-          </div>
-          <div class="trust-divider"></div>
-          <div class="trust-item">
-            <span class="trust-highlight">4x</span>
-            <span class="trust-text">better retention</span>
-          </div>
-        </div>
+        <h1 id="headline">Keep your business running. <span class="secondary">Keep threats out.</span></h1>
       </div>
-
-      <!-- Floating Elements -->
-      <div class="hero-floating">
-        <div class="floating-card floating-card-1" data-animate>
-          <div class="floating-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
-          <div class="floating-label">Knowledge Mapped</div>
-          <div class="floating-value" data-counter="89">0</div>
-          <div class="floating-suffix">%</div>
-        </div>
-
-        <div class="floating-card floating-card-2" data-animate>
-          <div class="floating-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-          <div class="floating-label">Gaps Found</div>
-          <div class="floating-value" data-counter="12">0</div>
-        </div>
-
-        <div class="floating-card floating-card-3" data-animate>
-          <div class="typing-animation">
-            <span class="typing-text"></span>
-            <span class="typing-cursor">|</span>
-          </div>
+      <div class="lead">
+        <p>We find and fix security gaps, then give you the evidence clients, auditors and insurers need.</p>
+        <div class="actions">
+          <a href="contact.html" class="button diagonal">Book a free health check</a>
+          <a href="#problems" class="arrow down">What we fix</a>
         </div>
       </div>
     </section>
 
-    <!-- Problem Section -->
-    <section class="section problem-section" id="problem">
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">THE PROBLEM</span>
-          <h2 class="section-title">
-            You're studying <em>hard.</em><br>
-            You're not studying <em>smart.</em>
-          </h2>
-        </div>
-
-        <div class="problem-story" data-animate>
-          <div class="story-card glass-card">
-            <p class="story-text">
-              You carved out two hours tonight. The kids are asleep. Work emails can wait.
-              This is <strong>your time</strong> to prepare for the exam that could change your career.
-            </p>
-            <p class="story-text">
-              You open your study app. First question: too easy. Second: also easy.
-              Third: something from three weeks ago. Fourth: so advanced you have no idea where to start.
-            </p>
-            <p class="story-highlight">
-              Forty-five minutes later, you've answered 50 questions. Your score says 68%.
-            </p>
-            <p class="story-question">
-              But what does that <em>mean</em>? Which concepts are solid? Which ones have holes?
-              What should you read tonight?
-            </p>
-            <p class="story-ending">
-              The app doesn't tell you. It just shows you another random question.
-            </p>
-          </div>
-        </div>
+    <section id="explore" class="explorer" aria-label="Explore our security services">
+      <div class="tabs" role="tablist" aria-label="Security services">
+        <button id="network-tab" type="button" role="tab" aria-selected="true" aria-controls="network">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 2 5 3 9 4v5c0 6-5 9-9 11-4-2-9-5-9-11V6c4-1 7-2 9-4Z"/><path d="m8.5 12 2.3 2.3 4.9-5"/></svg>
+          <span>Network security</span>
+        </button>
+        <button id="endpoint-tab" type="button" role="tab" aria-selected="false" aria-controls="endpoint" tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+          <span>Endpoint protection</span>
+        </button>
+        <button id="risk-tab" type="button" role="tab" aria-selected="false" aria-controls="governance" tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V8m5 8V4"/></svg>
+          <span>Risk management</span>
+        </button>
       </div>
-    </section>
-
-    <!-- Agitate Section (Bento Grid) -->
-    <section class="section agitate-section">
-      <div class="section-orbs">
-        <div class="section-orb section-orb-1"></div>
-        <div class="section-orb section-orb-2"></div>
-      </div>
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">THE HIDDEN COST</span>
-          <h2 class="section-title">
-            The real cost of <em>"good enough"</em><br>
-            study tools
-          </h2>
-        </div>
-
-        <div class="bento-grid" data-animate>
-          <div class="bento-card bento-card-1 glass-card">
-            <div class="bento-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-            <h3 class="bento-title">Wasting Time on What You Know</h3>
-            <p class="bento-text">
-              Every easy question you answer correctly is time stolen from concepts you actually need.
-              Traditional apps can't tell the difference.
-            </p>
-            <div class="bento-stat">
-              <span class="stat-value" data-counter="73">0</span>
-              <span class="stat-suffix">%</span>
-              <span class="stat-label">questions are redundant</span>
+      <div class="scenes">
+        <div role="tabpanel" class="scene" id="network" aria-labelledby="network-tab">
+          <img class="panorama" src="assets/img/security/calgary.webp" srcset="assets/img/security/calgary-small.webp 1152w, assets/img/security/calgary.webp 1983w" sizes="(max-width: 740px) 100vw, 94vw" alt="The Calgary skyline, with mountains beyond the Bow River" width="1983" height="793" fetchpriority="high">
+          <div class="spot" style="--x:20%;--y:27%">
+            <button type="button" aria-expanded="false">Firewalls</button>
+            <div class="popover" hidden>
+              <p>Protect your network from unauthorized access. We replace aging firewalls with minimal disruption.</p>
+              <a class="arrow" href="contact.html?topic=firewall">Plan a replacement</a>
             </div>
           </div>
-
-          <div class="bento-card bento-card-2 glass-card">
-            <div class="bento-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div>
-            <h3 class="bento-title">Missing Gaps You Can't See</h3>
-            <p class="bento-text">
-              That "72% in Strategy" score is hiding a dozen critical gaps—you won't discover them until the real exam.
-            </p>
-          </div>
-
-          <div class="bento-card bento-card-3 glass-card">
-            <div class="bento-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></div>
-            <h3 class="bento-title">Forgetting Faster Than Learning</h3>
-            <p class="bento-text">
-              Without systematic reinforcement, you're filling a bucket with a hole in the bottom.
-            </p>
-            <div class="forgetting-curve">
-              <svg viewBox="0 0 200 80" class="curve-svg">
-                <defs>
-                  <linearGradient id="curveGrad" x1="0" y1="0" x2="200" y2="0">
-                    <stop offset="0%" stop-color="#0D7377"/>
-                    <stop offset="100%" stop-color="#F59E0B"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0,10 Q50,10 70,40 T140,65 T200,70" stroke="url(#curveGrad)" stroke-width="3" fill="none" class="curve-path"/>
-              </svg>
-              <div class="curve-labels">
-                <span>Day 1</span>
-                <span>Week 1</span>
-                <span>Month 1</span>
-              </div>
+          <div class="spot" style="--x:47%;--y:55%">
+            <button type="button" aria-expanded="false">Secure remote access</button>
+            <div class="popover" hidden>
+              <p>Give employees and contractors secure access to just the systems they need, wherever they work.</p>
+              <a class="arrow" href="contact.html?topic=remote">Discuss remote access</a>
             </div>
           </div>
-
-          <div class="bento-card bento-card-4 glass-card">
-            <div class="bento-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M12 12h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/></svg></div>
-            <h3 class="bento-title">Guessing What to Study</h3>
-            <p class="bento-text">
-              You spend almost as much time hunting for content as actually learning it.
-            </p>
-          </div>
-
-          <div class="bento-card bento-card-5 glass-card">
-            <div class="bento-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
-            <h3 class="bento-title">Wrong Difficulty Level</h3>
-            <p class="bento-text">
-              Too easy teaches nothing. Too hard frustrates. Your app doesn't know your level.
-            </p>
-            <div class="difficulty-bars">
-              <div class="diff-bar diff-bar-1"><span>Too Easy</span></div>
-              <div class="diff-bar diff-bar-2"><span>Just Right</span></div>
-              <div class="diff-bar diff-bar-3"><span>Too Hard</span></div>
+          <div class="spot" style="--x:77%;--y:32%">
+            <button type="button" aria-expanded="false">Wi-Fi &amp; switching</button>
+            <div class="popover" hidden>
+              <p>Keep the devices, wireless networks and switches across all your sites securely connected.</p>
+              <a class="arrow" href="contact.html?topic=managed">Discuss connectivity</a>
             </div>
           </div>
-
-          <div class="bento-card bento-card-6 glass-card bento-card-highlight">
-            <div class="highlight-content">
-              <p class="highlight-text">
-                Most people who <strong>fail</strong> certification exams studied hard.
-                They just studied the <em>wrong things.</em>
-              </p>
-              <p class="highlight-conclusion">
-                That's not a knowledge problem. That's a <strong>system</strong> problem.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Solution Section -->
-    <section class="section solution-section" id="solution">
-      <div class="section-orbs">
-        <div class="section-orb section-orb-2"></div>
-        <div class="section-orb section-orb-3"></div>
-      </div>
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">THE SOLUTION</span>
-          <h2 class="section-title">
-            LearnR: The study system that<br>
-            <em>actually knows</em> what you need
-          </h2>
-          <p class="section-subtitle">
-            Four proven algorithms. One intelligent system. Built from learning science.
+          <p class="location">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Calgary, Alberta
           </p>
         </div>
-
-        <div class="algorithm-grid" data-animate>
-          <div class="algo-card glass-card">
-            <div class="algo-header">
-              <div class="algo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M12 6v6l4 2"/>
-                </svg>
-              </div>
-              <span class="algo-label">Algorithm 1</span>
+        <div role="tabpanel" class="scene" id="endpoint" aria-labelledby="endpoint-tab" hidden>
+          <img class="panorama" src="assets/img/security/office.webp" srcset="assets/img/security/office-small.webp 1152w, assets/img/security/office.webp 1983w" sizes="94vw" width="1983" height="793" loading="lazy" alt="Two employees reviewing a project in a downtown office">
+          <div class="spot" style="--x:16%;--y:34%">
+            <button type="button" aria-expanded="false">Email security</button>
+            <div class="popover" hidden>
+              <p>Block phishing attempts and malicious attachments before they reach your team.</p>
+              <a class="arrow" href="contact.html?topic=ransomware">Protect my inboxes</a>
             </div>
-            <h3 class="algo-title">Bayesian Knowledge Tracing</h3>
-            <p class="algo-problem">"I don't know what I don't know"</p>
-            <p class="algo-solution">Maps every concept. Finds every gap. No blind spots.</p>
           </div>
-
-          <div class="algo-card glass-card">
-            <div class="algo-header">
-              <div class="algo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="6" cy="6" r="3"/>
-                  <circle cx="18" cy="6" r="3"/>
-                  <circle cx="12" cy="18" r="3"/>
-                  <path d="M6 9v3l6 3m6-6v3l-6 3"/>
-                </svg>
-              </div>
-              <span class="algo-label">Algorithm 2</span>
+          <div class="spot" style="--x:45%;--y:54%">
+            <button type="button" aria-expanded="false">Managed security</button>
+            <div class="popover" hidden>
+              <p>Keep protection current with ongoing updates, monitoring and renewals.</p>
+              <a class="arrow" href="contact.html?topic=managed">Talk to our team</a>
             </div>
-            <h3 class="algo-title">Knowledge Graphs</h3>
-            <p class="algo-problem">"Topics feel disconnected"</p>
-            <p class="algo-solution">Understands how concepts connect. Teaches prerequisites first.</p>
           </div>
-
-          <div class="algo-card glass-card">
-            <div class="algo-header">
-              <div class="algo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 12h4l3-9 4 18 3-9h4"/>
-                </svg>
-              </div>
-              <span class="algo-label">Algorithm 3</span>
+          <div class="spot" style="--x:81%;--y:22%">
+            <button type="button" aria-expanded="false">Device protection</button>
+            <div class="popover" hidden>
+              <p>Detect suspicious activity and contain threats across laptops, workstations and servers.</p>
+              <a class="arrow" href="contact.html?topic=ransomware">Protect my devices</a>
             </div>
-            <h3 class="algo-title">Item Response Theory</h3>
-            <p class="algo-problem">"Questions are too easy or too hard"</p>
-            <p class="algo-solution">Calibrates to your exact level. Every question maximizes learning.</p>
           </div>
-
-          <div class="algo-card glass-card">
-            <div class="algo-header">
-              <div class="algo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 4h16v16H4z"/>
-                  <path d="M4 9h16M9 4v16"/>
-                  <circle cx="6.5" cy="6.5" r="1"/>
-                  <circle cx="17.5" cy="13.5" r="1"/>
-                </svg>
-              </div>
-              <span class="algo-label">Algorithm 4</span>
-            </div>
-            <h3 class="algo-title">Spaced Repetition</h3>
-            <p class="algo-problem">"I forget what I learned"</p>
-            <p class="algo-solution">Brings concepts back at the right time. Builds lasting memory.</p>
-          </div>
+          <p class="location">Professional services</p>
         </div>
-
-        <div class="solution-proof" data-animate>
-          <p class="proof-text">
-            This isn't theoretical. These are <strong>established, research-backed approaches</strong>—combined for the first time in one adaptive system.
-          </p>
+        <div role="tabpanel" class="scene" id="governance" aria-labelledby="risk-tab" hidden>
+          <img class="panorama" src="assets/img/security/energy.webp" srcset="assets/img/security/energy-small.webp 1152w, assets/img/security/energy.webp 1983w" sizes="94vw" width="1983" height="793" loading="lazy" alt="A large industrial site in the Alberta foothills">
+          <div class="spot" style="--x:19%;--y:28%">
+            <button type="button" aria-expanded="false">Risk assessment</button>
+            <div class="popover" hidden>
+              <p>Find the gaps most likely to disrupt your operations and see what to fix first.</p>
+              <a class="arrow" href="contact.html?topic=compliance">Review my risks</a>
+            </div>
+          </div>
+          <div class="spot" style="--x:50%;--y:57%">
+            <button type="button" aria-expanded="false">Security controls</button>
+            <div class="popover" hidden>
+              <p>Connect each security measure to a specific business risk with CalqRisk.</p>
+              <a class="arrow" href="#risk">See how it works</a>
+            </div>
+          </div>
+          <div class="spot" style="--x:76%;--y:26%">
+            <button type="button" aria-expanded="false">Compliance reporting</button>
+            <div class="popover" hidden>
+              <p>Show clients, insurers and auditors what you have in place and how your risks are changing.</p>
+              <a class="arrow" href="contact.html?topic=compliance">Discuss reporting</a>
+            </div>
+          </div>
+          <p class="location">Energy &amp; industrial services</p>
+        </div>
+        <div class="scene-controls">
+          <button class="previous" aria-label="Previous service" type="button"></button>
+          <button class="next" aria-label="Next service" type="button"></button>
         </div>
       </div>
     </section>
 
-    <!-- What Changes Section -->
-    <section class="section changes-section">
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">THE TRANSFORMATION</span>
-          <h2 class="section-title">
-            Study <em>less.</em> Learn <em>more.</em><br>
-            Actually <em>remember</em> it.
-          </h2>
-        </div>
+    <ul class="credentials">
+      <li><strong>SonicWall</strong> Partner</li>
+      <li><strong>CalqRisk</strong> Partner</li>
+      <li><strong>20+ years</strong> of combined enterprise experience</li>
+      <li>Based in <strong>Calgary.</strong> Serving Canada.</li>
+    </ul>
 
-        <div class="comparison-container" data-animate>
-          <div class="comparison-card comparison-before glass-card">
-            <div class="comparison-header">
-              <span class="comparison-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>
-              <h3>Before LearnR</h3>
-            </div>
-            <ul class="comparison-list">
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Long study sessions that don't fit your schedule</li>
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Random practice with no clear direction</li>
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Hunting for reading materials on your own</li>
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Forgetting concepts within days</li>
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Vague category scores that don't help</li>
-              <li><span class="list-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Hoping you've covered everything</li>
-            </ul>
-          </div>
-
-          <div class="comparison-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </div>
-
-          <div class="comparison-card comparison-after glass-card">
-            <div class="comparison-header">
-              <span class="comparison-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-              <h3>With LearnR</h3>
-            </div>
-            <ul class="comparison-list">
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Bite-sized sessions that fit between meetings</li>
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Personalized path targeting your real gaps</li>
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Reading content added automatically</li>
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Spaced repetition that fights forgetting</li>
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Concept-level clarity on where you stand</li>
-              <li><span class="list-icon list-icon-success" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Complete coverage of every exam concept</li>
-            </ul>
-          </div>
-        </div>
+    <section id="problems" class="section split">
+      <div class="section-copy">
+        <p class="eyebrow">Problems we solve</p>
+        <h2>What could bring your business to a halt?</h2>
+        <a class="button dark diagonal" href="contact.html">Check my security</a>
+      </div>
+      <div class="questions">
+        <details name="problem" open>
+          <summary>An outdated firewall</summary>
+          <p>When updates stop, your risk grows. We replace aging firewalls with minimal disruption.</p>
+        </details>
+        <details name="problem">
+          <summary>Unsecured remote access</summary>
+          <p>We give remote staff and contractors secure access to just the systems they need.</p>
+        </details>
+        <details name="problem">
+          <summary>Ransomware</summary>
+          <p>One compromised device can halt operations. We protect your inboxes, devices and network and watch for suspicious activity.</p>
+        </details>
+        <details name="problem">
+          <summary>Growing compliance demands</summary>
+          <p>We document your controls so you can answer security questionnaires and meet client requirements.</p>
+        </details>
       </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section class="section how-section" id="how-it-works">
-      <div class="section-orbs">
-        <div class="section-orb section-orb-1"></div>
-        <div class="section-orb section-orb-3"></div>
+    <section id="how-it-works" class="steps panel">
+      <div class="step-heading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Know your risks. <span>Know what to fix first.</span></h2>
+        </div>
+        <figure class="example">
+          <figcaption>
+            Firewall replacement example
+            <button type="button" aria-label="Replay firewall replacement example">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.3 7.3"/></svg>
+            </button>
+          </figcaption>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m10.2 4-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.8-3l-8-14a2 2 0 0 0-3.6 0ZM12 10v4m0 3v.2"/></svg>
+            Security updates have ended
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+            After-hours switch scheduled
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 9 4v5c0 6-5 9-9 11-4-2-9-5-9-11V6c4-1 7-2 9-4Z"/><path d="m8.5 12 2.3 2.3 4.9-5"/></svg>
+            New firewall tested and active
+          </div>
+        </figure>
       </div>
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">HOW IT WORKS</span>
-          <h2 class="section-title">
-            <em>Simple</em> for you.<br>
-            Sophisticated underneath.
-          </h2>
-          <p class="section-subtitle" data-word-reveal>
-            Start with ease and watch your learning <em>transform</em> with guidance every step of the way.
-          </p>
-        </div>
+      <ol>
+        <li>
+          <h3>Assess</h3>
+          <p>We identify your biggest security gaps and explain how they could affect you.</p>
+        </li>
+        <li>
+          <h3>Prioritize</h3>
+          <p>Your plan shows what to fix first, what can wait and what it costs.</p>
+        </li>
+        <li>
+          <h3>Protect</h3>
+          <p>We put controls in place and manage updates, monitoring and renewals.</p>
+        </li>
+      </ol>
+    </section>
 
-        <div class="steps-grid" data-animate>
-          <div class="step-card glass-card">
-            <div class="step-number">1</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
-                <path d="M24 14v10l7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Learn in Minutes, Not Hours</h3>
-            <p class="step-text">
-              Open LearnR whenever you have a spare moment. A focused 5-minute session is all it takes—on your commute, between meetings, or before bed.
-            </p>
-          </div>
-
-          <div class="step-card glass-card">
-            <div class="step-number">2</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
-                <path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Your Personalized Path</h3>
-            <p class="step-text">
-              See exactly where you stand across every exam concept. Clear gaps. Clear strengths. Clear next steps.
-            </p>
-          </div>
-
-          <div class="step-card glass-card">
-            <div class="step-number">3</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
-                <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/>
-                <circle cx="24" cy="24" r="2" fill="currentColor"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Targeted Practice</h3>
-            <p class="step-text">
-              Every question is chosen for maximum impact. Right concept. Right difficulty. Right time.
-            </p>
-          </div>
-
-          <div class="step-card glass-card">
-            <div class="step-number">4</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect x="10" y="6" width="28" height="36" rx="2" stroke="currentColor" stroke-width="2"/>
-                <path d="M16 14h16M16 22h12M16 30h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Reading Library</h3>
-            <p class="step-text">
-              When LearnR finds a gap, relevant content lands in your personal library automatically.
-            </p>
-          </div>
-
-          <div class="step-card glass-card">
-            <div class="step-number">5</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M8 40V20l16-12 16 12v20a4 4 0 01-4 4H12a4 4 0 01-4-4z" stroke="currentColor" stroke-width="2"/>
-                <path d="M18 44V28h12v16" stroke="currentColor" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Lasting Retention</h3>
-            <p class="step-text">
-              Spaced repetition brings concepts back before you forget. Short-term becomes long-term knowledge.
-            </p>
-          </div>
-
-          <div class="step-card glass-card">
-            <div class="step-number">6</div>
-            <div class="step-icon">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M24 4l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="step-title">Complete Coverage</h3>
-            <p class="step-text">
-              LearnR guides you through every concept on your exam. Nothing slips through. No test-day surprises.
-            </p>
-          </div>
-        </div>
-
-        <div class="cta-bar glass-card" data-animate>
-          <p class="cta-bar-text">Ready to transform how you study?</p>
-          <a href="#final-cta" class="btn btn-primary">
-            <span class="btn-text">Get Early Access</span>
-            <span class="btn-text-hover">Join Free →</span>
-          </a>
-        </div>
+    <section id="solutions" class="section split">
+      <div class="section-copy">
+        <p class="eyebrow">Solutions</p>
+        <h2>Security that fits your business.</h2>
+        <p>Your operations, risks and budget determine what we recommend.</p>
+        <a class="button arrow" href="#explore">Explore solutions</a>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th scope="col">Solution</th><th scope="col">What it does for you</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Firewalls</th><td>Protect your network from unauthorized access.</td></tr>
+            <tr><th scope="row">Secure remote access</th><td>Keep employees and contractors connected securely.</td></tr>
+            <tr><th scope="row">Endpoint protection</th><td>Detect and contain threats across your devices.</td></tr>
+            <tr><th scope="row">Email security</th><td>Block phishing attempts and malicious attachments.</td></tr>
+            <tr><th scope="row">Wi-Fi and switching</th><td>Keep your sites securely connected.</td></tr>
+            <tr><th scope="row">Managed security</th><td>Keep protection current and threats under watch.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">We handle licensing, configuration, migration and renewals.</p>
       </div>
     </section>
 
-    <!-- Proof Section -->
-    <section class="section proof-section" id="proof">
-      <div class="section-orbs">
-        <div class="section-orb section-orb-2"></div>
-        <div class="section-orb section-orb-1"></div>
+    <section id="risk" class="risk panel split">
+      <div class="section-copy">
+        <p class="eyebrow">Risk management</p>
+        <h2>What does your security investment protect?</h2>
+        <p>With CalqRisk, we connect each security measure to a business risk.</p>
+        <a class="button arrow" href="contact.html?topic=compliance">Book a risk consultation</a>
       </div>
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">THE PROOF</span>
-          <h2 class="section-title">
-            The difference is<br>
-            in the <em>data.</em>
-          </h2>
+      <ul class="outcomes">
+        <li><strong>Leadership</strong> sees where risk is falling.</li>
+        <li><strong>IT</strong> knows what to fix next.</li>
+        <li><strong>Auditors</strong> get the evidence they need.</li>
+      </ul>
+    </section>
+
+    <section id="industries" class="section">
+      <div class="split">
+        <div class="section-copy">
+          <p class="eyebrow">Industries</p>
+          <h2>We understand what downtime costs you.</h2>
         </div>
-
-        <div class="stats-grid" data-animate>
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Time to Learn</p>
-            <div class="stat-comparison">
-              <div class="stat-old">
-                <span class="stat-old-value">60+ min</span>
-                <span class="stat-old-label">Traditional</span>
-              </div>
-              <div class="stat-arrow">→</div>
-              <div class="stat-new">
-                <span class="stat-new-value" data-counter="5">0</span> min
-                <span class="stat-new-label">LearnR</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Gap Detection</p>
-            <div class="stat-single">
-              <span class="stat-value">Concept-Level</span>
-              <span class="stat-detail">vs. broad categories</span>
-            </div>
-          </div>
-
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Difficulty Calibration</p>
-            <div class="stat-single">
-              <span class="stat-value" data-counter="100">0</span>
-              <span class="stat-suffix">%</span>
-              <span class="stat-detail">Always optimized</span>
-            </div>
-          </div>
-
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Reading Content</p>
-            <div class="stat-single">
-              <span class="stat-value">Automatic</span>
-              <span class="stat-detail">vs. hunt-it-yourself</span>
-            </div>
-          </div>
-
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Reinforcement System</p>
-            <div class="stat-single">
-              <span class="stat-value">Spaced</span>
-              <span class="stat-detail">vs. none at all</span>
-            </div>
-          </div>
-
-          <div class="stat-card glass-card">
-            <div class="stat-bg"></div>
-            <p class="stat-label">Exam Coverage</p>
-            <div class="stat-single">
-              <span class="stat-value" data-counter="100">0</span>
-              <span class="stat-suffix">%</span>
-              <span class="stat-detail">Every single concept</span>
-            </div>
-          </div>
+        <div class="prose">
+          <p>From patient records to municipal services, we protect the systems your organization depends on.</p>
         </div>
+      </div>
+      <div class="industry-image">
+        <img src="assets/img/security/energy.webp" srcset="assets/img/security/energy-small.webp 1152w, assets/img/security/energy.webp 1983w" sizes="94vw" alt="An industrial site in the Rocky Mountain foothills" loading="lazy" width="1983" height="793">
+        <ul>
+          <li>Energy &amp; industrial services</li>
+          <li>Healthcare clinics</li>
+          <li>Municipalities &amp; public sector</li>
+          <li>Professional services</li>
+          <li>Construction</li>
+          <li>Retail</li>
+        </ul>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section faq-section" id="faq">
-      <div class="container">
-        <div class="section-header" data-animate>
-          <span class="section-label">FAQ</span>
-          <h2 class="section-title">
-            Questions about<br>
-            <em>LearnR</em>
-          </h2>
-          <p class="section-subtitle">Simple answers to make things clear.</p>
-        </div>
-
-        <div class="faq-grid" data-animate>
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>How is LearnR different from other adaptive learning apps?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>Most adaptive apps do one thing—adjust difficulty OR track concepts. LearnR combines four algorithms: knowledge tracing for breadth, item response theory for depth, knowledge graphs for concept connections, and spaced repetition for retention. It's not a quiz app with adaptive features. It's a complete system.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does LearnR know what reading content I need?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>When the adaptive engine identifies a knowledge gap, it automatically adds relevant reading material to your personal library. You can study it whenever you're ready—your practice session continues uninterrupted. We track what you've read so your learning stays complete.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>Will LearnR cover everything on my exam?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. LearnR maps every concept associated with your exam and guides you through complete coverage. Your personalized path ensures nothing gets missed.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does LearnR help me remember what I've learned?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>Spaced repetition. The system schedules concept reviews at scientifically-optimal intervals—just before you'd forget. This transforms cramming into lasting knowledge.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>How much time do I need for a study session?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>Just 5 minutes. LearnR is designed for microlearning—short, focused sessions that fit into your day wherever you have a spare moment. The adaptive engine maximizes every minute, so even a quick session on your commute moves the needle.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-card">
-            <button class="faq-question" aria-expanded="false">
-              <span>Which certification exams does LearnR support?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>We're launching with professional certification exams and expanding based on user demand. Request your exam when you sign up for early access.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-cta" data-animate>
-          <p>Still have questions?</p>
-          <a href="mailto:hello@learnr.app" class="btn btn-secondary">
-            <span>Get in Touch</span>
-          </a>
-        </div>
+    <section id="faq" class="section split">
+      <div class="section-copy">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>Is my business too small for this?</summary>
+          <p>No. A two-location clinic and a 150-person contractor have different risks. Your security plan should reflect yours.</p>
+        </details>
+        <details>
+          <summary>Will replacing our firewall disrupt operations?</summary>
+          <p>We schedule the switch for quieter hours, test beforehand and prepare a written rollback plan.</p>
+        </details>
+        <details>
+          <summary>What does the free health check include?</summary>
+          <p>A 20-minute conversation about your current setup and a short written summary of your priority concerns. Free, with no obligation.</p>
+        </details>
       </div>
     </section>
 
-    <!-- Final CTA Section -->
-    <section class="section final-cta-section" id="final-cta">
-      <div class="final-cta-bg">
-        <div class="cta-orb cta-orb-1"></div>
-        <div class="cta-orb cta-orb-2"></div>
-        <div class="cta-gradient"></div>
+    <section class="closing panel">
+      <div>
+        <h2>Know what to fix before it costs you.</h2>
+        <p>Start with a free 20-minute security health check.</p>
       </div>
-
-      <div class="container">
-        <div class="final-cta-content" data-animate>
-          <h2 class="final-cta-title">
-            You don't have time<br>
-            to <em>waste.</em>
-          </h2>
-          <p class="final-cta-text" data-word-reveal>
-            Every random question is time you'll never get back. Every hidden gap is a <em>risk</em>.
-            Every forgotten concept is effort down the drain.
-          </p>
-          <p class="final-cta-highlight">
-            LearnR fixes the system—so your study time actually counts.
-          </p>
-
-          <div class="final-cta-form">
-            <form class="early-access-form" id="earlyAccessForm" action="https://formspree.io/f/xpwdgokl" method="POST">
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="cta-name" class="form-label">Name</label>
-                  <input type="text" id="cta-name" name="name" placeholder="Your name" required class="form-input">
-                </div>
-                <div class="form-field">
-                  <label for="cta-email" class="form-label">Email</label>
-                  <input type="email" id="cta-email" name="email" placeholder="you@example.com" required class="form-input">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-field form-field-full">
-                  <label for="cta-course" class="form-label">Desired Course</label>
-                  <select id="cta-course" name="course" required class="form-input form-select">
-                    <option value="" disabled selected>Select a certification...</option>
-                    <option value="CBAP">CBAP — Certified Business Analysis Professional</option>
-                    <option value="CFA">CFA — Chartered Financial Analyst</option>
-                    <option value="PMP">PMP — Project Management Professional</option>
-                    <option value="CISSP">CISSP — Certified Information Systems Security Professional</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-row form-row-other" id="otherCourseRow" style="display: none;">
-                <div class="form-field form-field-full">
-                  <label for="cta-other-course" class="form-label">Which course?</label>
-                  <input type="text" id="cta-other-course" name="other_course" placeholder="Enter your certification or course" class="form-input">
-                </div>
-              </div>
-              <div class="form-row form-row-submit">
-                <button type="submit" class="btn btn-cta btn-lg">
-                  <span class="btn-text">Get Early Access</span>
-                  <span class="btn-text-hover">Join Free →</span>
-                </button>
-              </div>
-              <p class="form-note">Free. No credit card required. Join 500+ beta testers.</p>
-            </form>
-          </div>
-
-          <div class="urgency-badge">
-            <span class="urgency-dot"></span>
-            <span>Early access spots filling up</span>
-          </div>
-        </div>
+      <div>
+        <a class="button diagonal" href="contact.html">Book a free health check</a>
+        <p class="note">We'll respond within one business day.</p>
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-marquee">
-      <div class="marquee-track">
-        <span class="marquee-item">Adaptive Learning</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Knowledge Graphs</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Spaced Repetition</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Gap Detection</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Smart Algorithms</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Personalized Paths</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Complete Coverage</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Lasting Memory</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <!-- Duplicate for seamless loop -->
-        <span class="marquee-item">Adaptive Learning</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Knowledge Graphs</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Spaced Repetition</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Gap Detection</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Smart Algorithms</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Personalized Paths</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Complete Coverage</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-        <span class="marquee-item">Lasting Memory</span>
-        <span class="marquee-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg></span>
-      </div>
+  <footer class="wrap">
+    <div class="footer-links">
+      <a class="brand" href="index.html" aria-label="LearnR Security home">
+        <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
+      </a>
+      <nav aria-label="Footer">
+        <a href="#solutions">Solutions</a>
+        <a href="#risk">Risk management</a>
+        <a href="#industries">Industries</a>
+        <a href="about.html">About us</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+      <a href="#top" class="arrow up">Back to top</a>
     </div>
-
-    <div class="container footer-content">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <a href="#top" class="logo">
-            <div class="logo-icon">
-              <svg viewBox="0 0 32 32" fill="none">
-                <rect width="32" height="32" rx="8" fill="url(#logoGradFoot)"/>
-                <path d="M10 22V10h4v12h-4zm8-6v6h4v-6h-4zm0-6v4h4v-4h-4z" fill="white"/>
-                <defs>
-                  <linearGradient id="logoGradFoot" x1="0" y1="0" x2="32" y2="32">
-                    <stop stop-color="#0D7377"/>
-                    <stop offset="1" stop-color="#074547"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <span class="logo-text">LearnR</span>
-          </a>
-          <p class="footer-tagline">Study less. Learn more. Actually remember it.</p>
-        </div>
-
-        <div class="footer-newsletter">
-          <h4>Stay Updated</h4>
-          <p>Get learning tips and product updates</p>
-          <form class="newsletter-form">
-            <input type="email" placeholder="Your email" class="newsletter-input">
-            <button type="submit" class="newsletter-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <div class="footer-col">
-          <a href="#problem">Problem</a>
-          <a href="#solution">Solution</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#proof">Proof</a>
-        </div>
-        <div class="footer-col">
-          <a href="#faq">FAQ</a>
-          <a href="#final-cta">Get Access</a>
-          <a href="mailto:hello@learnr.app">Contact</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">© 2025 LearnR. All rights reserved.</p>
-        <div class="footer-social">
-          <a href="#" class="social-link" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-          </a>
-          <a href="#" class="social-link" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+    <div class="footer-meta">
+      <span>© 2026 LearnR Inc.</span>
+      <span>Calgary, Alberta · Serving Canada <a href="mailto:hello@learnr.ca">hello@learnr.ca</a></span>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
   </footer>
-
-  <!-- Motion Library for Spring Animations -->
-  <script src="https://cdn.jsdelivr.net/npm/motion@11.5.0/dist/motion.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

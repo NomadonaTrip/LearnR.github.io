@@ -30,10 +30,11 @@
   <body class="bg-light">
     <!-- navbar -->
     <section id="navbar">
-      <nav
-        class="navbar navbar-expand-sm bg-black shadow navbar-dark m-4 py-4 custom-navbar-height rounded-4"
-      >
-        <div class="container-fluid">
+      <div class="container">
+        <nav
+          class="navbar navbar-expand-sm bg-black shadow navbar-dark my-4 py-4 custom-navbar-height rounded-4"
+        >
+          <div class="container-fluid">
           <a class="navbar-brand" href="index.html"
             ><img
               src="assets/img/learnr_logo_web.png"
@@ -44,6 +45,9 @@
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#collapsibleNavbar"
+            aria-controls="collapsibleNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
           >
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -62,8 +66,9 @@
               </li>
             </ul>
           </div>
-        </div>
-      </nav>
+          </div>
+        </nav>
+      </div>
     </section>
 
     <!-- hero section -->
@@ -90,7 +95,7 @@
               <img
                 class="img-fluid"
                 src="assets/img/lady driving in virtual reality.webp"
-                alt=""
+                alt="Driver practicing situational awareness in a VR driving simulation"
               />
             </div>
           </div>
@@ -103,12 +108,12 @@
       <div class="container">
         <div class="row my-5">
           <div class="col-sm-12 col-md-6">
-            <div class="stats-label w-50 text-capitalize">
+            <div class="stats-label text-capitalize">
               <h2 class="fs-2">The hidden costs of poor driving habits</h2>
             </div>
           </div>
-          <div class="col-md-2">
-            <div class="card border-0" style="width: 18rem">
+          <div class="col-6 col-md-2">
+            <div class="card border-0">
               <ul class="list-group list-group-flush">
                 <li class="list-group-item display-1 border-0 text-center px-3">
                   <span class="counterup" data-target="43">43%</span>
@@ -119,8 +124,8 @@
               </ul>
             </div>
           </div>
-          <div class="col-md-2">
-            <div class="card border-0" style="width: 18rem">
+          <div class="col-6 col-md-2">
+            <div class="card border-0">
               <ul class="list-group list-group-flush">
                 <li class="list-group-item display-1 border-0 text-center px-5">
                   <span class="counterup" data-target="5">5</span>x
@@ -131,8 +136,8 @@
               </ul>
             </div>
           </div>
-          <div class="col-md-2">
-            <div class="card border-0" style="width: 18rem">
+          <div class="col-6 col-md-2">
+            <div class="card border-0">
               <ul class="list-group list-group-flush">
                 <li class="list-group-item display-1 border-0 text-center px-3">
                   3-5
@@ -225,7 +230,7 @@
                 <img
                   src="assets/img/long-tailed-costs.png"
                   class="img-fluid"
-                  alt=""
+                  alt="Illustration of the long-tail costs new drivers face from avoidable mistakes"
                 />
               </div>
             </div>
@@ -346,8 +351,8 @@
           <!-- Product Introduction -->
           <div class="col-md-6">
             <div class="product-reveal">
-              <h2 class="d-flex mx-auto display-4">
-                Introducing &nbsp;<span class="fw-bold"> DriveAware</span>
+              <h2 class="display-4">
+                Introducing <span class="fw-bold">DriveAware</span>
               </h2>
               <h2><span>vr</span> training for drivers</h2>
               <p>
@@ -375,7 +380,7 @@
               <img
                 class="img-fluid rounded-4"
                 src="assets/img/driver_placeholder.png"
-                alt=""
+                alt="Driver using the DriveAware VR training headset behind the wheel"
               />
             </div>
           </div>
@@ -392,8 +397,6 @@
             <!-- placeholder video -->
             <div class="demo-vid overflow-hidden my-5">
               <iframe
-                width="1280"
-                height="540"
                 class="rounded-5 align-items-center"
                 src="https://www.youtube.com/embed/Xdr-vIwfcVs?rel=0"
                 title="YouTube video player"
