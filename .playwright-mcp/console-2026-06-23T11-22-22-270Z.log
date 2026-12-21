@@ -1,2 +1,0 @@
-[      51ms] [WARNING] Unrecognized feature: 'web-share'. @ http://localhost:8731/index_XR.html?nv=1:404
-[    1324ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8731/favicon.ico:0
