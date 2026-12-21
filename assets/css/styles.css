@@ -32,16 +32,28 @@ html {
 
 #hero h1 {
   font-weight: 500 !important;
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem) !important;
+  line-height: 1.1;
+}
+#hero .lead {
+  font-size: clamp(1.15rem, 0.95rem + 1vw, 2rem) !important;
+  line-height: 1.45;
 }
 .hero-image {
   height: 30rem !important;
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* =========problem section======= */
 /* =============================== */
 
 #problems img {
-  width: 25rem;
+  width: 100%;
+  max-width: 25rem;
   border: 1px solid white;
   border-radius: 2rem;
 }
@@ -100,7 +112,8 @@ html {
   background-color: transparent;
 }
 #stats .display-1 {
-  font-size: 6rem !important;
+  font-size: clamp(3.25rem, 12vw, 6rem) !important;
+  white-space: nowrap;
 }
 
 /* ===========Benefits Section============ */
@@ -108,6 +121,12 @@ html {
 
 #benefits .benefit {
   height: 20rem !important;
+}
+
+@media (max-width: 767.98px) {
+  #benefits .benefit {
+    height: auto !important;
+  }
 }
 
 /* ==========Product Section ========== */
@@ -154,9 +173,11 @@ html {
 /* ======Product Demo========== */
 /* =========================== */
 
-/* #product-demo iframe {
-  height: auto !important;
-} */
+.demo-vid iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
 /* =====Sign up section======= */
 /* ========================== */
 #sign-up {
@@ -186,5 +207,18 @@ html {
   }
   .hero-image {
     height: 13rem !important;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn-success .button-hover-element,
+  .btn-success .button-text,
+  .btn-success i,
+  #sign-up .btn {
+    transition: none !important;
+  }
+  #sign-up .btn:hover {
+    transform: none !important;
   }
 }

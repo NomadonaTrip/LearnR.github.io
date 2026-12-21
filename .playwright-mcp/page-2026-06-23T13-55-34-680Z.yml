@@ -1,0 +1,152 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - link "learnr immersive logo" [ref=e6] [cursor=pointer]:
+        - /url: index.html
+        - img "learnr immersive logo" [ref=e7]
+      - list [ref=e9]:
+        - listitem [ref=e10]:
+          - link "Why XR?" [ref=e11] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e12]:
+          - link "DriveAware" [ref=e13] [cursor=pointer]:
+            - /url: "#product"
+        - listitem [ref=e14]:
+          - link "Sign Up" [ref=e15] [cursor=pointer]:
+            - /url: "#sign-up"
+  - generic [ref=e17]:
+    - generic [ref=e21]:
+      - heading "Train for the two seconds That define a lifetime." [level=1] [ref=e22]
+      - paragraph [ref=e23]: True safety isn't born in that two-second reaction. It's built by the hundred small habits that came before it.
+    - img "Driver practicing situational awareness in a VR driving simulation" [ref=e27]
+  - generic [ref=e30]:
+    - heading "The hidden costs of poor driving habits" [level=2] [ref=e33]
+    - list [ref=e36]:
+      - listitem [ref=e37]: 43%
+      - listitem [ref=e38]: Average insurance premium per incident
+    - list [ref=e41]:
+      - listitem [ref=e42]: 5x
+      - listitem [ref=e43]: Teen first-year crash rate vs population.
+    - list [ref=e46]:
+      - listitem [ref=e47]: 3-5
+      - listitem [ref=e48]: Years traffic incidents stay on record
+  - generic [ref=e51]:
+    - generic [ref=e52]:
+      - generic [ref=e54]:
+        - heading "New Teen Driver?" [level=3] [ref=e55]
+        - paragraph [ref=e56]: Your child's safety- and your peace of mind, start with the right training. Teen drivers face 5x higher accident rates in their first year. But families who invest in advanced safety training see up to 40% fewer incidents and significantly lower insurance premiums. Give your teen the skills that turn panic into precision.
+        - link "Learn More " [ref=e57] [cursor=pointer]:
+          - /url: "#product"
+          - generic [ref=e58]: Learn More
+          - generic [ref=e60]: 
+      - img "teenage driver crash causes financial distress." [ref=e63]
+    - generic [ref=e64]:
+      - generic [ref=e66]:
+        - heading "New to Driving Here?" [level=3] [ref=e67]
+        - paragraph [ref=e68]: Bridge the gap between where you drove before and how you drive here. Whether you're getting your first license or adapting to new roads and rules, incomplete preparation leads to costly mistakes. Our training covers the specific scenarios and local driving patterns that catch new drivers off-guard, before they become expensive lessons.
+        - link "Learn More " [ref=e69] [cursor=pointer]:
+          - /url: "#product"
+          - generic [ref=e70]: Learn More
+          - generic [ref=e72]: 
+      - img "Illustration of the long-tail costs new drivers face from avoidable mistakes" [ref=e75]
+    - generic [ref=e76]:
+      - generic [ref=e78]:
+        - heading "Experienced Driver?" [level=3] [ref=e79]
+        - paragraph [ref=e80]: Years of "no problems" might be creating your biggest risk. Overconfidence leads to shortcuts. One preventable incident can increase your insurance costs by up to 95% and stay on your record for years. Refresh your skills and discover the defensive techniques that keep experienced drivers accident-free.
+        - link "Learn More " [ref=e81] [cursor=pointer]:
+          - /url: "#product"
+          - generic [ref=e82]: Learn More
+          - generic [ref=e84]: 
+      - img "experienced driver behind the wheel, over-confident, having bad driving habits" [ref=e87]
+  - generic [ref=e89]:
+    - generic [ref=e92]:
+      - heading "Master Situational Awareness" [level=3] [ref=e93]
+      - paragraph [ref=e94]: Leverage the power of Gamified virtual reality to build life-saving habits.
+    - generic [ref=e95]:
+      - generic [ref=e98]:
+        - heading "Gaze-tracking" [level=3] [ref=e99]
+        - paragraph [ref=e100]: Gaze tracking and compliance monitoring builds unbreakable muscle memory that translates directly to real world driving.
+      - generic [ref=e103]:
+        - heading "Unlimited Practice" [level=3] [ref=e104]
+        - paragraph [ref=e105]: Familiarize yourself with driving scenarios without vehicle wear, trainer fees or accident risks.
+      - generic [ref=e108]:
+        - heading "Gamified Learning" [level=3] [ref=e109]
+        - paragraph [ref=e110]: Start with basic scenarios, advance through increasingly challenging situations only after proving mastery.
+      - generic [ref=e113]:
+        - heading "Performance Tracking" [level=3] [ref=e114]
+        - paragraph [ref=e115]: Monitor your progress over time. Watch yourself level up on situational awareness metrics.
+  - generic [ref=e118]:
+    - generic [ref=e120]:
+      - heading "Introducing DriveAware" [level=2] [ref=e121]
+      - heading "vr training for drivers" [level=2] [ref=e122]
+      - paragraph [ref=e123]: Our revolutionary VR situational awareness training doesn't just teach safe driving - it rewires your brain to automatically perform the life-saving habits that prevent accidents and traffic violations. Using advanced gaze-tracking and hand-tracking technology, we ensure every mirror check, every shoulder look, and every intersection scan becomes as automatic as breathing.
+      - link "Sign up for Early Access " [ref=e124] [cursor=pointer]:
+        - /url: "#sign-up"
+        - generic [ref=e125]: Sign up for Early Access
+        - generic [ref=e127]: 
+    - img "Driver using the DriveAware VR training headset behind the wheel" [ref=e130]
+  - iframe [ref=e136]:
+    - generic [active] [ref=f1e1]:
+      - generic "YouTube Video Player" [ref=f1e3]
+      - generic [ref=f1e5]:
+        - generic:
+          - generic:
+            - button "Play video" [ref=f1e10] [cursor=pointer]
+            - button "Hide player controls" [ref=f1e12] [cursor=pointer]
+            - generic [ref=f1e19]:
+              - generic [ref=f1e20]:
+                - 'link "LearnRDrivR Devlog: 10272024" [ref=f1e21] [cursor=pointer]':
+                  - /url: https://www.youtube.com/watch?v=Xdr-vIwfcVs
+                - link "Learnr Data" [ref=f1e22] [cursor=pointer]:
+                  - /url: /channel/UCSn6lJfRPdn3X4zCsrsQ2tw
+                  - generic [ref=f1e23]: Learnr Data
+              - generic [ref=f1e24]:
+                - button [ref=f1e25] [cursor=pointer]
+                - generic [ref=f1e27]:
+                  - generic: Learnr Data
+                  - generic: 4 subscribers
+  - generic [ref=e139]:
+    - generic [ref=e141]:
+      - heading "Drive Smarter, Sooner." [level=2] [ref=e142]
+      - paragraph [ref=e143]: "We're giving a limited group of drivers the chance to experience our our situational awareness app before anyone else. As an early access member, you'll:"
+      - list [ref=e144]:
+        - listitem [ref=e145]: Get a head start on building unshakeable confidence and critical defensive skills.
+        - listitem [ref=e146]: Unlock Special Launch Benefits
+        - listitem [ref=e147]: Shape the Future of Driving Safety.
+    - generic [ref=e149]:
+      - generic [ref=e150]:
+        - generic [ref=e151]: Email address
+        - textbox "Enter email" [ref=e152]
+        - text: We'll never share your email with anyone else.
+      - generic [ref=e153]:
+        - generic [ref=e154]: First Name
+        - textbox "First Name" [ref=e155]
+      - generic [ref=e157]: How would you describe yourself?
+      - generic [ref=e158]:
+        - radio "New Driver (e.g. Getting first license, returning to driving, new to North America)" [ref=e159]
+        - generic [ref=e160]: New Driver (e.g. Getting first license, returning to driving, new to North America)
+      - generic [ref=e161]:
+        - radio "Parent of a Teen Driver" [ref=e162]
+        - generic [ref=e163]: Parent of a Teen Driver
+      - generic [ref=e164]:
+        - radio "Experienced Driver looking to improve skills" [ref=e165]
+        - generic [ref=e166]: Experienced Driver looking to improve skills
+      - generic [ref=e167]:
+        - generic [ref=e168]: Other
+        - textbox "Other" [ref=e169]:
+          - /placeholder: Specify
+      - button "Yes! I want Early Access" [ref=e170] [cursor=pointer]
+  - generic [ref=e173]:
+    - link "Bootstrap" [ref=e175] [cursor=pointer]:
+      - /url: /
+      - img "Learnr Immersive logo" [ref=e176]
+    - paragraph [ref=e178]: © 2025 LearnR Immersive Inc
+    - list [ref=e179]:
+      - listitem [ref=e180]:
+        - link "Instagram" [ref=e181] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e182]: 
+      - listitem [ref=e183]:
+        - link "Facebook" [ref=e184] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e185]: 
