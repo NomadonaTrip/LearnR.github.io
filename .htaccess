@@ -1,0 +1,35 @@
+# LearnR Security — Hostinger (LiteSpeed/Apache) hardening
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS (Hostinger also does this; harmless if both do)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Never serve internal working folders or notes/source files.
+# robots.txt only asks crawlers to stay away; this actually blocks access.
+RewriteRule ^(docs|private|learnr-private|mockups|drafts|archive)(/|$) - [R=404,L,NC]
+RewriteRule (^|/)[^/]+\.(md|py|psd|zip|log|yml|yaml|bak|sql|sh|ini|env|lock|txt~)$ - [R=404,L,NC]
+RewriteRule ^CNAME$ - [R=404,L]
+# Dotfiles and dot-folders (.git, .env, .gitignore, .playwright-mcp, .claude ...),
+# but keep .well-known reachable for SSL renewal and security.txt.
+RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; upgrade-insecure-requests"
+
+  # Strict policy for the LearnR Security pages (own files + Cloudflare Turnstile only).
+  <FilesMatch "^(index|about|contact|privacy|404)\.html$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+  </FilesMatch>
+</IfModule>

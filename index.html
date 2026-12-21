@@ -9,18 +9,20 @@
   <link rel="icon" href="assets/img/logo/eagle.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/security.css">
-  <script defer src="assets/js/security.js"></script>
+  <link rel="stylesheet" href="assets/css/security.css?v=2">
+  <script defer src="assets/js/security.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="wrap">
+  <aside class="wrap" aria-label="Free consultation">
     <a class="announcement" href="contact.html">
       <span class="signal"></span>
       <span>Free 20-minute consultation.<span class="optional"> No obligation.</span></span>
       <strong class="arrow">Book now</strong>
     </a>
-    <div class="masthead">
+  </aside>
+  <header class="site-header">
+    <div class="masthead wrap">
       <a class="brand" href="index.html" aria-label="LearnR Security home">
         <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
       </a>
@@ -39,14 +41,14 @@
           </details>
           <a href="#how-it-works">How it works</a>
           <a href="#industries">Industries</a>
-          <a href="about.html">About us</a>
           <a href="#faq">FAQ</a>
+          <a href="about.html">About us</a>
         </div>
         <a class="button dark diagonal contact-link" href="contact.html">Contact us</a>
       </nav>
     </div>
   </header>
-  <main class="wrap" id="main">
+  <main class="wrap" id="main" tabindex="-1">
     <section class="intro" aria-labelledby="headline">
       <div>
         <p class="eyebrow canadian">
@@ -64,7 +66,7 @@
       </div>
     </section>
 
-    <section id="explore" class="explorer" aria-label="Explore our security services">
+    <section id="explore" class="explorer" tabindex="-1" aria-label="Explore our security services">
       <div class="tabs" role="tablist" aria-label="Security services">
         <button id="network-tab" type="button" role="tab" aria-selected="true" aria-controls="network">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 2 5 3 9 4v5c0 6-5 9-9 11-4-2-9-5-9-11V6c4-1 7-2 9-4Z"/><path d="m8.5 12 2.3 2.3 4.9-5"/></svg>
@@ -172,7 +174,7 @@
       <li>Based in <strong>Calgary.</strong> Serving Canada.</li>
     </ul>
 
-    <section id="problems" class="section split">
+    <section id="problems" tabindex="-1" class="section split">
       <div class="section-copy">
         <p class="eyebrow">Problems we solve</p>
         <h2>What could bring your business to a halt?</h2>
@@ -198,7 +200,7 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="steps panel">
+    <section id="how-it-works" tabindex="-1" class="steps panel">
       <div class="step-heading">
         <div>
           <p class="eyebrow">How it works</p>
@@ -241,7 +243,7 @@
       </ol>
     </section>
 
-    <section id="solutions" class="section split">
+    <section id="solutions" tabindex="-1" class="section split">
       <div class="section-copy">
         <p class="eyebrow">Solutions</p>
         <h2>Security that fits your business.</h2>
@@ -264,7 +266,7 @@
       </div>
     </section>
 
-    <section id="risk" class="risk panel split">
+    <section id="risk" tabindex="-1" class="risk panel split">
       <div class="section-copy">
         <p class="eyebrow">Risk management</p>
         <h2>What does your security investment protect?</h2>
@@ -278,30 +280,74 @@
       </ul>
     </section>
 
-    <section id="industries" class="section">
-      <div class="split">
-        <div class="section-copy">
-          <p class="eyebrow">Industries</p>
-          <h2>We understand what downtime costs you.</h2>
-        </div>
-        <div class="prose">
-          <p>From patient records to municipal services, we protect the systems your organization depends on.</p>
-        </div>
-      </div>
-      <div class="industry-image">
-        <img src="assets/img/security/energy.webp" srcset="assets/img/security/energy-small.webp 1152w, assets/img/security/energy.webp 1983w" sizes="94vw" alt="An industrial site in the Rocky Mountain foothills" loading="lazy" width="1983" height="793">
-        <ul>
-          <li>Energy &amp; industrial services</li>
-          <li>Healthcare clinics</li>
-          <li>Municipalities &amp; public sector</li>
-          <li>Professional services</li>
-          <li>Construction</li>
-          <li>Retail</li>
-        </ul>
-      </div>
+    <section id="industries" tabindex="-1" class="section" aria-labelledby="industries-title">
+      <p class="eyebrow">Industries</p>
+      <h2 id="industries-title">We understand what downtime costs you.</h2>
+      <ul class="industry-rail" role="list">
+        <li>
+          <a class="industry" href="#risk">
+            <img src="assets/img/security/industrial.webp" srcset="assets/img/security/industrial-small.webp 768w, assets/img/security/industrial.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Energy &amp; industrial services</h3>
+              <p>When monitoring goes offline, operators can miss critical alarms.</p>
+              <span class="arrow">Review your risks</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="industry" href="#solutions">
+            <img src="assets/img/security/clinic.webp" srcset="assets/img/security/clinic-small.webp 768w, assets/img/security/clinic.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Healthcare clinics</h3>
+              <p>Without patient charts, clinicians may have to postpone visits.</p>
+              <span class="arrow">Explore solutions</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="industry" href="#risk">
+            <img src="assets/img/security/municipal.webp" srcset="assets/img/security/municipal-small.webp 768w, assets/img/security/municipal.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Municipalities &amp; public sector</h3>
+              <p>A portal outage can put permits and licences on hold.</p>
+              <span class="arrow">Review your risks</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="industry" href="#solutions">
+            <img src="assets/img/security/consulting.webp" srcset="assets/img/security/consulting-small.webp 768w, assets/img/security/consulting.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Professional services</h3>
+              <p>When client files are locked, deadlines still stand.</p>
+              <span class="arrow">Explore solutions</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="industry" href="#problems">
+            <img src="assets/img/security/construction.webp" srcset="assets/img/security/construction-small.webp 768w, assets/img/security/construction.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Construction</h3>
+              <p>Without current drawings, crews may have to stop work.</p>
+              <span class="arrow">See what we fix</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="industry" href="#solutions">
+            <img src="assets/img/security/retail.webp" srcset="assets/img/security/retail-small.webp 768w, assets/img/security/retail.webp 1536w" sizes="(max-width: 1024px) 340px, (max-width: 1710px) 58vw, 988px" width="1536" height="1024" alt="" loading="lazy">
+            <div class="industry-caption">
+              <h3>Retail</h3>
+              <p>A payment outage can force a store to go cash only.</p>
+              <span class="arrow">Explore solutions</span>
+            </div>
+          </a>
+        </li>
+      </ul>
     </section>
 
-    <section id="faq" class="section split">
+    <section id="faq" tabindex="-1" class="section split">
       <div class="section-copy">
         <h2>Frequently asked questions</h2>
       </div>
@@ -340,9 +386,10 @@
       <nav aria-label="Footer">
         <a href="#solutions">Solutions</a>
         <a href="#risk">Risk management</a>
+        <a href="#how-it-works">How it works</a>
         <a href="#industries">Industries</a>
-        <a href="about.html">About us</a>
         <a href="#faq">FAQ</a>
+        <a href="about.html">About us</a>
         <a href="contact.html">Contact us</a>
       </nav>
       <a href="#top" class="arrow up">Back to top</a>
@@ -352,6 +399,7 @@
       <span>Calgary, Alberta · Serving Canada <a href="mailto:hello@learnr.ca">hello@learnr.ca</a></span>
       <a href="privacy.html">Privacy Policy</a>
     </div>
+    <p class="footer-credit"><a href="https://orbanforest.ca/">Built by Orban Forest Inc.</a></p>
   </footer>
 </body>
 </html>

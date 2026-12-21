@@ -1,11 +1,62 @@
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('.navigation');
 const dropdown = document.querySelector('.dropdown');
+const header = document.querySelector('.site-header');
+const sections = [...document.querySelectorAll('main > section[id]')].map(section => ({
+  section,
+  link: section.id === 'explore'
+    ? dropdown.querySelector('summary')
+    : navigation.querySelector(`a[href="#${section.id}"]`)
+})).filter(item => item.link);
+let currentLink;
+
+function updateNavigation() {
+  const bounds = header.getBoundingClientRect();
+  const marker = Math.max(bounds.height + 28, Math.min(innerHeight * .32, 320));
+  const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  let current;
+  if (atEnd) {
+    // On tall screens several links can land at the same bottom scroll position.
+    current = sections.find(({ section }) =>
+      section.matches(':target') && section.getBoundingClientRect().top >= bounds.bottom
+    ) ?? sections.at(-1);
+  } else {
+    current = sections.findLast(({ section }) => section.getBoundingClientRect().top <= marker);
+  }
+
+  header.classList.toggle('is-stuck', bounds.top <= 0);
+  if (menuButton.getAttribute('aria-expanded') === 'true') {
+    navigation.style.setProperty('--menu-top', bounds.bottom + 'px');
+  }
+  if (currentLink === current?.link) return;
+  currentLink?.removeAttribute('aria-current');
+  currentLink = current?.link;
+  currentLink?.setAttribute('aria-current', 'location');
+}
+
+// Keep native fragment links, keyboard focus and browser history in sync with the sticky header.
+function measureHeader() {
+  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  updateNavigation();
+}
+measureHeader();
+new ResizeObserver(measureHeader).observe(header);
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+window.addEventListener('hashchange', updateNavigation);
+window.addEventListener('pageshow', () => {
+  // Land on incoming fragments immediately. Only animate subsequent in-page navigation.
+  requestAnimationFrame(() => {
+    updateNavigation();
+    document.documentElement.classList.add('ready');
+  });
+});
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.querySelector('span').textContent = open ? 'Close' : 'Menu';
-  if (!open) dropdown.open = false;
+  if (open) updateNavigation();
+  else dropdown.open = false;
 }
 
 menuButton.addEventListener('click', () => {
@@ -56,11 +107,11 @@ if (!reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('reveal');
+      if (!entry.target.matches(':target h2')) entry.target.classList.add('reveal');
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.steps li, .outcomes li, .industry-image li, .principles li, .section h2, .panel h2').forEach(item => {
+  document.querySelectorAll('.steps li, .outcomes li, .industry-rail, .principles li, .section h2, .panel h2').forEach(item => {
     if (item.matches('li')) {
       const order = Array.from(item.parentNode.children).indexOf(item);
       item.style.setProperty('--delay', order * 90 + 'ms');
@@ -192,8 +243,44 @@ function setupExplorer(explorer) {
     start = null;
   });
 
-  document.querySelector('a[href="#explore"]').addEventListener('click', () => {
+  explorer.addEventListener('focus', () => {
     tabs[current].focus({ preventScroll: true });
+  });
+}
+
+function setupIndustries(rail) {
+  const links = [...rail.querySelectorAll('.industry')];
+  let selected;
+
+  function select(link) {
+    if (selected === link) return;
+    selected?.parentElement.classList.remove('selected');
+    selected = link;
+    selected.parentElement.classList.add('selected');
+  }
+
+  select(links[0]);
+  rail.classList.add('enhanced');
+  links.forEach((link, index) => {
+    link.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse') select(link);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) select(link);
+    });
+    link.addEventListener('click', event => {
+      // On a large touch screen the first tap opens a strip, the second follows its link.
+      if (link !== selected && getComputedStyle(rail).overflowX === 'clip') {
+        event.preventDefault();
+        select(link);
+      }
+    });
+    link.addEventListener('keydown', event => {
+      const positions = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: links.length - 1 };
+      if (!(event.key in positions)) return;
+      event.preventDefault();
+      links[(positions[event.key] + links.length) % links.length].focus();
+    });
   });
 }
 
@@ -204,16 +291,40 @@ function setupForm(form) {
 
   const submit = form.querySelector('button');
   const label = submit.textContent;
-  const error = form.querySelector('.error');
+  const error = form.querySelector('p.error[role=alert]');
+  const defaultError = error.innerHTML;
   const confirmation = document.querySelector('.confirmation');
+  const startedAt = form.elements.ts;
+  startedAt.value = Date.now();
+
+  function showError(message) {
+    if (message) error.textContent = message;
+    else error.innerHTML = defaultError;
+    error.hidden = false;
+    error.scrollIntoView({ block: 'nearest' });
+  }
+
+  function showConfirmation(name) {
+    confirmation.querySelector('bdi').textContent = name.trim().split(/\s+/)[0];
+    form.reset();
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmation.focus({ preventScroll: true });
+    confirmation.scrollIntoView({ block: 'center' });
+  }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
     const data = new FormData(form);
+    error.hidden = true;
+    // Bots fill hidden fields; give them a fake success. The server checks this too.
+    if (data.get('website')) return showConfirmation(data.get('name') || '');
+    if (!data.get('cf-turnstile-response')) {
+      return showError('Please wait a moment for the spam check below to finish, then try again.');
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
-    error.hidden = true;
     submit.disabled = true;
     submit.textContent = 'Sending request…';
     try {
@@ -223,16 +334,17 @@ function setupForm(form) {
         headers: { Accept: 'application/json' },
         signal: controller.signal
       });
-      if (!response.ok) throw new Error('Form submission failed');
-      confirmation.querySelector('bdi').textContent = data.get('name').trim().split(/\s+/)[0];
-      form.reset();
-      form.hidden = true;
-      confirmation.hidden = false;
-      confirmation.focus({ preventScroll: true });
-      confirmation.scrollIntoView({ block: 'center' });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        showError(result.message);
+        window.turnstile?.reset(turnstileWidget);
+        return;
+      }
+      showConfirmation(data.get('name'));
+      startedAt.value = Date.now();
     } catch {
-      error.hidden = false;
-      error.scrollIntoView({ block: 'nearest' });
+      showError();
+      window.turnstile?.reset(turnstileWidget);
     } finally {
       clearTimeout(timeout);
       submit.disabled = false;
@@ -241,7 +353,24 @@ function setupForm(form) {
   });
 }
 
+// Cloudflare Turnstile. The public site key is safe to publish; the secret
+// key lives only in the server's private config.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAG635cUFEjHYJ2Jq';
+let turnstileWidget;
+window.onTurnstileLoad = () => {
+  const target = document.querySelector('#turnstile-widget');
+  if (!target) return;
+  turnstileWidget = window.turnstile.render(target, {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: 'light',
+    size: 'flexible',
+    action: 'contact'
+  });
+};
+
 const explorer = document.querySelector('.explorer');
+const industries = document.querySelector('.industry-rail');
 const form = document.querySelector('#health-check');
 if (explorer) setupExplorer(explorer);
+if (industries) setupIndustries(industries);
 if (form) setupForm(form);

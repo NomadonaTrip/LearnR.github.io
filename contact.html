@@ -9,18 +9,21 @@
   <link rel="icon" href="assets/img/logo/eagle.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/security.css">
-  <script defer src="assets/js/security.js"></script>
+  <link rel="stylesheet" href="assets/css/security.css?v=2">
+  <script defer src="assets/js/security.js?v=2"></script>
+  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onTurnstileLoad"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="wrap">
+  <aside class="wrap" aria-label="Free consultation">
     <a class="announcement" href="#request">
       <span class="signal"></span>
       <span>Free 20-minute consultation.<span class="optional"> No obligation.</span></span>
       <strong class="arrow">Book now</strong>
     </a>
-    <div class="masthead">
+  </aside>
+  <header class="site-header">
+    <div class="masthead wrap">
       <a class="brand" href="index.html" aria-label="LearnR Security home">
         <img src="assets/img/logo/eagle.svg" width="50" height="42" alt="">LearnR
       </a>
@@ -39,14 +42,14 @@
           </details>
           <a href="index.html#how-it-works">How it works</a>
           <a href="index.html#industries">Industries</a>
-          <a href="about.html">About us</a>
           <a href="index.html#faq">FAQ</a>
+          <a href="about.html">About us</a>
         </div>
-        <a class="button dark down contact-link" href="#request">Get in touch</a>
+        <a class="button dark down contact-link" href="#request" aria-current="page">Contact us</a>
       </nav>
     </div>
   </header>
-  <main class="wrap" id="main">
+  <main class="wrap" id="main" tabindex="-1">
     <section class="consultation">
       <div class="section-copy">
         <p class="eyebrow">Free security health check</p>
@@ -60,9 +63,12 @@
         </div>
       </div>
 
-      <div class="form-area" id="request">
-        <form id="health-check" action="https://formspree.io/f/xpwdgokl" method="post">
-          <input type="hidden" name="subject" value="LearnR Security health check request">
+      <div class="form-area" id="request" tabindex="-1">
+        <form id="health-check" action="/contact.php" method="post">
+          <input type="hidden" name="ts" value="">
+          <div class="trap" aria-hidden="true">
+            <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
           <label>Your name
             <input name="name" placeholder="Jane Smith" autocomplete="name" required maxlength="100" pattern=".*\S.*">
           </label>
@@ -78,12 +84,12 @@
           <label class="wide">What can we help with?
             <select name="topic" required>
               <option value="">Select an option</option>
-              <option data-topic="firewall">Firewall replacement</option>
-              <option data-topic="remote">Secure remote access</option>
-              <option data-topic="ransomware">Ransomware and email protection</option>
-              <option data-topic="compliance">Compliance and insurance reporting</option>
-              <option data-topic="managed">Managed security</option>
-              <option data-topic="other">Not sure yet</option>
+              <option value="firewall" data-topic="firewall">Firewall replacement</option>
+              <option value="remote" data-topic="remote">Secure remote access</option>
+              <option value="ransomware" data-topic="ransomware">Ransomware and email protection</option>
+              <option value="compliance" data-topic="compliance">Compliance and insurance reporting</option>
+              <option value="managed" data-topic="managed">Managed security</option>
+              <option value="other" data-topic="other">Not sure yet</option>
             </select>
           </label>
           <label class="wide">Anything else? <span>(optional)</span>
@@ -94,6 +100,8 @@
             Send me occasional security insights and offers from LearnR Security. I can unsubscribe anytime.
           </label>
           <div class="wide">
+            <div class="form-turnstile" id="turnstile-widget"></div>
+            <noscript><p class="error">This form needs JavaScript for its spam check. Please email <a href="mailto:hello@learnr.ca">hello@learnr.ca</a> instead.</p></noscript>
             <p class="error" role="alert" hidden>We couldn't confirm delivery. Please try again or email <a href="mailto:hello@learnr.ca">hello@learnr.ca</a>.</p>
             <button class="button arrow" type="submit">Request my free health check</button>
             <p class="note">We'll respond within one business day. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
@@ -135,10 +143,11 @@
       <nav aria-label="Footer">
         <a href="index.html#solutions">Solutions</a>
         <a href="index.html#risk">Risk management</a>
+        <a href="index.html#how-it-works">How it works</a>
         <a href="index.html#industries">Industries</a>
-        <a href="about.html">About us</a>
         <a href="index.html#faq">FAQ</a>
-        <a href="contact.html">Contact us</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html" aria-current="page">Contact us</a>
       </nav>
       <a href="#top" class="arrow up">Back to top</a>
     </div>
@@ -147,6 +156,7 @@
       <span>Calgary, Alberta · Serving Canada <a href="mailto:hello@learnr.ca">hello@learnr.ca</a></span>
       <a href="privacy.html">Privacy Policy</a>
     </div>
+    <p class="footer-credit"><a href="https://orbanforest.ca/">Built by Orban Forest Inc.</a></p>
   </footer>
 </body>
 </html>
